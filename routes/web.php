@@ -1,14 +1,16 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -30,6 +32,19 @@ Route::middleware('auth')->group(function () {
 });
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+    Route::resource('categories', CategoryController::class)
+        ->except(['show'])
+        ->middlewareFor(['edit', 'update', 'destroy'], 'can:manage,category');
+
+    Route::resource('tasks',TaskController::class)->except('show')
+        ->except(['show'])
+        ->middlewareFor(['edit','update','destroy'],'can:manage,task');
+    
+    Route::patch('/task/{task}/toggle-completion',[TaskController::class,'toggleCompletion'])
+        ->name('task.toggle-completion')
+        ->middleware('can:manage,task');
     Route::redirect('/', '/dashboard');
+
 });
