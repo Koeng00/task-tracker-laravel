@@ -27,7 +27,6 @@ class StoreTaskRequest extends FormRequest
             'description' => ['nullable','string','max:255'],
             'category_id' => ['nullable','exists:categories,uuid'],
             'task_date' => ['required','date'],
-            'is_recurring' => ['nullable','boolean']
         ];
     }
 }

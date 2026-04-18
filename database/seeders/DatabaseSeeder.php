@@ -32,16 +32,16 @@ class DatabaseSeeder extends Seeder
         //     'email_verified_at' => Carbon::now()
         // ]);
 
-        for ($i = 0; $i < 50; $i++) {
-            DB::table('categories')->insert(
-                [
-                    'name' => 'category '.($i + 1),
-                    'user_id' => 1,
-                    'uuid' => Str::uuid(),
-                    'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now(),
-                ]
-            );
-        }
+        // for ($i = 0; $i < 40; $i++) {
+        //     DB::table('categories')->insert(
+        //         [
+        //             'name' => 'category '.($i + 1),
+        //             'user_id' => 1,
+        //             'uuid' => Str::uuid(),
+        //             'created_at' => Carbon::now(),
+        //             'updated_at' => Carbon::now(),
+        //         ]
+        //     );
+        // }
     }
 }

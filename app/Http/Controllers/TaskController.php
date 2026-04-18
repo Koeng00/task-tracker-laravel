@@ -90,8 +90,6 @@ class TaskController extends Controller
             unset($validData['category_id']);
 
         }
-        $validData['is_recurring'] = $request->boolean('is_recurring');
-
         $task->fill($validData);
         $task->save();
 
